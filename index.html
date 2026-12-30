@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  Hello, fellow source reader.
+  Your careers page has a line telling machines that you're not Zango,
+  the adware company from 2004. For the record, this page isn't either.
+  - Ansh
+-->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old approvals, new rules</title>
+<meta name="description" content="A small demo for the Zango team, by Ansh Tandon.">
+<meta property="og:title" content="What happens to old approvals when the rule changes?">
+<meta property="og:description" content="A small demo for the Zango team, by Ansh Tandon.">
+<meta property="og:url" content="https://ansh-rule-change.vercel.app">
+<meta property="og:image" content="https://ansh-rule-change.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Typed;src:url(fonts/courier-prime.woff2);font-display:swap}
+@font-face{font-family:Pen;src:url(fonts/caveat.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1b1b1b,#e8e8e8);--mute:light-dark(#666,#a5a5a5);--line:light-dark(#ccc,#444);--link:light-dark(#0645ad,#8ab4f8);--red:light-dark(#c4120a,#ff8a80);--mark:light-dark(#fff2a8,#5a4d00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:712px;padding:28px 16px 72px;background:var(--bg);color:var(--ink);font:17px/1.6 Helvetica,Arial,sans-serif}
+h1{font-size:29px;line-height:1.2;margin:34px 0 16px}h2{font-size:19px;margin:40px 0 8px}p{margin:0 0 14px}
+a{color:var(--link)}small{color:var(--mute);font-size:14px}
+/* the register is paper, so it stays light in dark mode */
+.sheet{color-scheme:light;--pen:#c8170d;position:relative;margin:30px -56px 26px;padding:26px 56px 24px 76px;background:#edf4e8;color:#20261f;font:16px/1.4 Typed,"Courier New",monospace;box-shadow:0 1px 2px #0004,0 10px 24px #0002}
+.sheet::before{content:"";position:absolute;inset:0 auto 0 54px;border-left:1px solid #d98b84;box-shadow:3px 0 0 #edf4e8,4px 0 0 #d98b84}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:14px}
+select{font:inherit;padding:8px;min-height:44px;max-width:100%;background:#fff;color:inherit;border:1px solid #8fa58a;border-radius:0}
+label{display:block;font-size:14px;color:#55604f}
+.pen{font:700 30px/1 Pen,cursive;color:var(--pen)}
+#say{margin:0;min-height:62px;line-height:1.9}#say s{text-decoration-color:var(--pen);text-decoration-thickness:2px}
+input{width:100%;height:44px;margin:0 0 6px;accent-color:var(--pen);display:block;cursor:grab}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;height:42px;padding:4px 12px 4px 0;border-bottom:1px solid #a9c4a3;font-weight:400}
+th{font-size:14px;color:#55604f;border-bottom:3px double #8fa58a}th:nth-child(1){width:33%}th:nth-child(3){width:26%}td:last-child,th:last-child{padding-right:0}
+.n{position:relative;display:inline-block}.n svg{position:absolute;left:-7px;top:0;width:calc(100% + 14px);height:100%;overflow:visible;pointer-events:none}
+.n path{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;clip-path:none}
+.n svg{clip-path:inset(-6px 100% -6px 0);transition:clip-path .15s}.broken .n svg{clip-path:inset(-6px -6px -6px 0);transition:clip-path .45s ease-out}
+td:last-child{font-size:15px}.broken td:last-child,.ask td:last-child{font:700 26px/1 Pen,cursive;color:var(--pen)}.ask td:last-child{color:#1c3f94}.skip{color:#66715f}
+.foot{margin:16px 0 0;min-height:88px}#sum{display:inline-block;transform:rotate(-1.5deg);margin-bottom:6px}#note{display:block;font-size:15px}
+:focus-visible{outline:3px solid #1c3f94;outline-offset:2px}
+@media(max-width:840px){.sheet{margin-inline:-16px;padding:20px 16px 20px 34px;font-size:15px}.sheet::before{left:20px}}
+@media(max-width:480px){.sheet{font-size:14px}th,td{padding-right:8px}.broken td:last-child,.ask td:last-child{font-size:23px}td:last-child{font-size:14px}#say{min-height:92px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+pre{overflow-x:auto;font:14px/1.5 Menlo,Consolas,monospace;border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px}
+</style></head><body>
+<b>Ansh Tandon</b> <small>&nbsp;<a href="https://portofolio-ansh-tandon.vercel.app">portfolio</a> &nbsp;<a href="https://github.com/ansh-tandon">github</a> &nbsp;<a href="https://portofolio-ansh-tandon.vercel.app/Ansh_Tandon_Resume.pdf">résumé</a></small>
+
+<h1>What happens to old approvals when the rule changes?</h1>
+<p>Hi Zango team. I read Ritesh’s post about <a href="https://www.zango.ai/blog-post/product-risk-assessment-has-a-lifecycle-problem">product assessments getting forgotten after approval</a>. It covers pinned versions and review triggers, but I couldn’t work out what happens when the regulation itself moves.</p>
+<p>So I tried it on a real one. In December 2025 the UK raised its <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2025/november/depositor-protection-policy-statement">deposit protection limit</a> from £85,000 to £120,000, and banks had until 31 May 2026 to fix what they tell customers. The bank below is made up. Drag the slider.</p>
+
+<section class="sheet" aria-label="Approvals register">
+<div class="head"><span>Product approvals register</span><div><label for="rule">Rule that changed</label><select id="rule"></select></div></div>
+<p id="say"></p><input type="range" id="lim" aria-label="New limit">
+<table><thead><tr><th>Product</th><th>Approved because</th><th>Now</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="foot"><span id="sum" class="pen" aria-live="polite"></span><span id="note"></span></p>
+</section>
+
+<h2>The check</h2>
+<p>This is the function running on the page. There’s no model in it, on purpose. If a bank asks why a product got flagged, “the LLM thought so” isn’t an answer.</p>
+<pre id="code"></pre>
+
+<h2>What it can’t do</h2>
+<p>I picked a rule that comes down to one number. Most don’t. They have “unless” clauses, and definitions that live in some other document. That’s where I’d use an agent: it reads the new text, proposes what changed and points at the clause. A person confirms, then plain code does the comparing.</p>
+<p>The other gap is missing evidence. Look at Business Savings: someone approved it and never wrote the number down. I’d guess that’s common, and it’s the first thing I’d ask you about.</p>
+<p>You may well have solved all this already. I can only see the public site.</p>
+
+<h2>Who’s asking</h2>
+<p>I’m a software engineer on the AI side at ValueLabs. I’ve built an LLM gateway that sits across several providers, a deal coach that only sees what the user is allowed to see, and a voice agent that answers in about 600 ms at p95. I’ve been on call for production too.</p>
+<p>Before that I worked on liveness and deepfake detection at HyperVerge, and on document Q&amp;A at IBM. I’m also doing an M.Tech at IIIT Dharwad. My thesis is about running LLMs on a fixed token budget for mixed Indian languages.</p>
+<p>The side project closest to this page is DepGraph. It follows a weak open-source package to everything that depends on it, which is more or less the same problem.</p>
+<p>I’d like the last seat to London. If I’ve got something wrong here, tell me: <a href="mailto:anshtandon1503@gmail.com">anshtandon1503@gmail.com</a> or <a href="https://www.linkedin.com/in/ansh-tandon-a94639221/">LinkedIn</a>.</p>
+<small>Not a Zango product, just a sketch. If you’re the type who reads page source, there’s a note for you.</small>
+
+<script>
+const rules = {
+  protection: { name: 'Deposit protection limit (real)', exact: true, was: 85, now: 120, min: 85, max: 120, step: 5, text: x => `Customers must be told they’re protected up to ${x}`, show: n => `£${n},000`, fact: n => `tells customers £${n},000`, note: n => n === 110 ? 'This was the draft figure. The final rule said £120,000, so anyone who prepared early got caught. See Fixed Saver.' : 'Fixed Saver is there for a reason. Try £110,000.' },
+  cancel:     { name: 'Cooling-off period (made up)', atLeast: true, was: 14, now: 21, min: 7, max: 30, text: x => `Customers must get at least ${x} to cancel`, show: n => `${n} days`, fact: n => `gives ${n} days to cancel` },
+  incomeAge:  { name: 'Age of income data (made up)', was: 12, now: 6, min: 1, max: 18, text: x => `Income data can be at most ${x} old`, show: n => `${n} month${n === 1 ? '' : 's'}`, fact: n => `income data is ${n} months old at most` },
+  complaints: { name: 'Complaint deadline (made up)', was: 56, now: 35, min: 7, max: 70, text: x => `Complaints must be answered within ${x}`, show: n => `${n} days`, fact: n => `answers complaints in ${n} days` },
+}
+
+// null = they relied on this rule but nobody recorded the number
+const approvals = [
+  { name: 'Flex Card', cancel: 14, incomeAge: 9, complaints: 42 },
+  { name: 'Starter Loan', cancel: 30, incomeAge: 3 },
+  { name: 'Junior Saver', protection: 85, cancel: 14, complaints: 28 },
+  { name: 'Pay Later', cancel: null, incomeAge: 12, complaints: 56 },
+  { name: 'Home Cover', cancel: 21, complaints: 40 },
+  { name: 'Cash ISA', protection: 85, complaints: 30 },
+  { name: 'Fuel Card', cancel: 18, incomeAge: null },
+  { name: 'Fixed Saver', protection: 110, complaints: 21 },
+  { name: 'Easy Saver', protection: 120, complaints: 28 },
+  { name: 'Business Savings', protection: null, complaints: 42 },
+]
+
+function check(fact, rule, limit) {
+  if (fact === undefined) return 'not affected'
+  if (fact === null) return 'ask a human'
+  const ok = rule.exact ? fact === limit
+    : rule.atLeast ? fact >= limit : fact <= limit
+  return ok ? 'still fine' : 'broken'
+}
+
+const $ = id => document.getElementById(id)
+const css = { 'broken': 'broken', 'ask a human': 'ask', 'not affected': 'skip', 'still fine': '' }
+
+function draw() {
+  const key = $('rule').value, rule = rules[key], limit = +$('lim').value
+  const was = rule.show(rule.was), now = rule.show(limit)
+  $('say').innerHTML = rule.text(limit === rule.was ? was : `<s>${was}</s> <span class="pen">${now}</span>`) + '.'
+  $('lim').setAttribute('aria-valuetext', now)
+  let broken = 0
+  for (const row of $('rows').rows) {
+    const verdict = check(approvals[row.dataset.i][key], rule, limit)
+    if (verdict === 'broken') broken++
+    row.className = css[verdict]
+    row.cells[2].textContent = verdict
+  }
+  $('sum').textContent = broken ? `${broken} of ${approvals.length} to reopen` : 'nothing to reopen'
+  $('note').textContent = rule.note ? rule.note(limit) : ''
+}
+// slightly different line for each row, so it looks drawn
+const scribble = i => `<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 ${9 + i % 4} C 25 ${6 + i % 5}, 60 ${14 - i % 5}, 100 ${7 + i % 3}"/></svg>`
+function pick() {
+  const key = $('rule').value, r = rules[key]
+  $('lim').min = r.min; $('lim').max = r.max; $('lim').step = r.step || 1; $('lim').value = r.now
+  // products that used this rule go first
+  const order = approvals.map((a, i) => i).sort((a, b) => (key in approvals[b]) - (key in approvals[a]))
+  $('rows').innerHTML = order.map(i => {
+    const a = approvals[i], fact = a[key]
+    const why = fact === undefined ? 'didn’t use this rule' : fact === null ? 'number not recorded' : r.fact(fact)
+    return `<tr data-i="${i}"><td><span class="n">${a.name}${scribble(i)}</span></td><td>${why}</td><td></td></tr>`
+  }).join('')
+  draw()
+}
+$('rule').innerHTML = Object.keys(rules).map(k => `<option value="${k}">${rules[k].name}</option>`).join('')
+$('code').textContent = check.toString()
+$('rule').onchange = pick
+$('lim').oninput = draw
+pick()
+</script></body></html>
